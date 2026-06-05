@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Greeting App home">
+            <span class="brand-mark">G</span>
+            <span>
+                <strong>Greeting App</strong>
+                <small>Welcome screen</small>
+            </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">Home</NavLink>
+        </nav>
+    </header>
+
+    <main class="content-area">
+        @Body
+    </main>
+
+    <footer class="site-footer">
+        <span>Greeting App</span>
+        <span class="footer-dot"></span>
+   
+    </footer>
+</div>

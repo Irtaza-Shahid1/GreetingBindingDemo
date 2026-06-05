@@ -1,0 +1,41 @@
+@page "/"
+
+<PageTitle>Greeting App</PageTitle>
+
+<section class="hero" aria-label="Greeting application">
+    <div class="hero-copy">
+        <span class="welcome-tag">WELCOME</span>
+        <h1>Greeting App</h1>
+        <p>Enter your name and receive a personalised greeting.</p>
+    </div>
+
+    <div class="greeting-card">
+        <label class="field-label" for="user-name">Your name</label>
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" />
+            </svg>
+            <input id="user-name"
+                   class="name-input"
+                   type="text"
+                   maxlength="35"
+                   autocomplete="given-name"
+                   placeholder="Type your name..."
+                   @bind="userName"
+                   @bind:event="oninput" />
+        </div>
+
+        <div class="message-box" role="status" aria-live="polite">
+            <span class="wave" aria-hidden="true">👋</span>
+            <p class="greeting">@GreetingMessage</p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string userName = string.Empty;
+
+    private string GreetingMessage => string.IsNullOrWhiteSpace(userName)
+        ? "Hello! Please enter your name."
+        : $"Hello, {userName.Trim()}! Welcome to our app.";
+}
